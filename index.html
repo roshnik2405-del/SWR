@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shivani Weds Romil — Interactive Wedding Invitation</title>
+
+  <!-- Google Fonts: Regal Editorial Typography & Devanagari Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0b3121',
+            emeraldMid: '#134530',
+            forestVelvet: '#1d422a',
+            goldAntique: '#d4af37',
+            goldLight: '#f5e1a4',
+            goldDeep: '#a67c2e',
+            ivoryCream: '#fbf7ee',
+            marigold: '#f0a830',
+            blushRose: '#e8a9a9',
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel Decorative"', 'serif'],
+            playfair: ['"Playfair Display"', 'serif'],
+            vibes: ['"Great Vibes"', 'cursive'],
+            cormorant: ['"Cormorant Garamond"', 'serif'],
+            devanagari: ['"Noto Serif Devanagari"', 'serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CORE DESIGN TOKENS & VIEWPORT FOUNDATION
+       ========================================================================== */
+    :root {
+      --emerald-deep: #0b3121;
+      --emerald-mid: #134530;
+      --forest-velvet: #1d422a;
+      --gold-antique: #d4af37;
+      --gold-light: #f5e1a4;
+      --gold-deep: #a67c2e;
+      --ivory-cream: #fbf7ee;
+      --marigold: #f0a830;
+      --blush-rose: #e8a9a9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #061c13;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ivory-cream);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       DESKTOP / TABLET BOKEH BACKDROP & 9:16 PHONE DEVICE FRAME (min-width: 540px)
+       ========================================================================== */
+    .stage-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 84% 76%, rgba(240, 168, 48, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #123c29 0%, #071f15 62%, #030e09 100%);
+    }
+
+    /* Soft bokeh orbs floating on desktop backdrop */
+    .desktop-bokeh {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(26px);
+      opacity: 0.28;
+      animation: floatBokeh 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBokeh {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.14); }
+    }
+
+    /* Sleek 9:16 Smartphone Hardware Shell (Desktop/Tablet) */
+    .phone-frame {
+      position: relative;
+      z-index: 10;
+      height: min(90vh, 830px);
+      aspect-ratio: 9 / 16;
+      max-width: 94vw;
+      border-radius: 44px;
+      padding: 11px;
+      background: linear-gradient(145deg, #2b2924 0%, #141311 35%, #3d3320 55%, #111110 80%, #2a2417 100%);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.78),
+        0 0 0 1.5px rgba(212, 175, 55, 0.45),
+        0 0 42px rgba(212, 175, 55, 0.14),
+        inset 0 0 3px rgba(245, 225, 164, 0.35);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s ease;
+    }
+
+    /* Brushed Gold Metallic Hardware Side Buttons (Decorative) */
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 120px;
+      width: 3px;
+      height: 44px;
+      background: linear-gradient(180deg, #b58d33, #f3da96, #8f6b22);
+      border-radius: 3px 0 0 3px;
+      box-shadow: 0 58px 0 #a9832d;
+    }
+    .phone-frame::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 155px;
+      width: 3px;
+      height: 68px;
+      background: linear-gradient(180deg, #b58d33, #f3da96, #8f6b22);
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Inner Phone Display Glass */
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: var(--emerald-deep);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Subtle Dynamic Island / Speaker Bar (Desktop Frame Only) */
+    .phone-notch {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 19px;
+      background: #070707;
+      border-radius: 14px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 7px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.6), inset 0 0 1px rgba(255,255,255,0.12);
+      pointer-events: none;
+    }
+    .phone-notch-cam {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2a3e59, #090c12 75%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Desktop Helper Bar below Phone Frame */
+    .desktop-helper {
+      position: relative;
+      z-index: 10;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: rgba(245, 225, 164, 0.78);
+      background: rgba(11, 49, 33, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ==========================================================================
+       MOBILE FULL-SCREEN EDGE-TO-EDGE MODE (max-width: 539px)
+       ========================================================================== */
+    @media (max-width: 539px) {
+      .desktop-bokeh,
+      .desktop-helper,
+      .phone-notch,
+      .phone-frame::before,
+      .phone-frame::after {
+        display: none !important;
+      }
+
+      .stage-wrapper {
+        display: block;
+        background: var(--emerald-deep);
+      }
+
+      .phone-frame {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        aspect-ratio: auto;
+        border-radius: 0;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .phone-screen {
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & METALLIC GOLD TREATMENTS
+       ========================================================================== */
+    .gold-text {
+      background: linear-gradient(135deg, #b88a28 0%, #f7e4a6 32%, #d4af37 55%, #fff3c8 78%, #a67c2e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .gold-text-dark {
+      background: linear-gradient(135deg, #7c5814 0%, #b58927 40%, #8b6318 75%, #c99d3b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gold-shimmer-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #a67c2e 0%, #e7c666 45%, #d4af37 70%, #9b7021 100%);
+      color: #0b2619;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(212, 175, 55, 0.45), inset 0 1px 2px rgba(255, 250, 220, 0.85);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gold-shimmer-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: rotate(24deg);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+    }
+    .gold-shimmer-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 26px rgba(245, 225, 164, 0.65);
+    }
+    .gold-shimmer-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes shimmerSweep {
+      0%, 20% { left: -65%; }
+      55%, 100% { left: 135%; }
+    }
+
+    /* ==========================================================================
+       EMERALD DAMASK PATTERN & LUXURY TEXTURES
+       ========================================================================== */
+    .emerald-damask-bg {
+      background-color: #0e3524;
+      background-image:
+        radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.14), transparent 62%),
+        url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.09' stroke-width='0.9'%3E%3Cpath d='M36 4 C44 16, 56 16, 68 36 C56 56, 44 56, 36 68 C28 56, 16 56, 4 36 C16 16, 28 16, 36 4Z'/%3E%3Ccircle cx='36' cy='36' r='10'/%3E%3Cpath d='M36 16 L41 36 L36 56 L31 36 Z'/%3E%3Cpath d='M16 36 L36 31 L56 36 L36 41 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Scalloped Cream Parchment Card */
+    .parchment-card {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 55%),
+        linear-gradient(180deg, #fffdf8 0%, #fbf5e6 55%, #f5ebd4 100%);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1.5px rgba(212, 175, 55, 0.55);
+      color: #2c2416;
+    }
+
+    /* ==========================================================================
+       CHAPTER TRANSITIONS & CUSTOM SCROLLBAR
+       ========================================================================== */
+    .chapter {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    .chapter::-webkit-scrollbar {
+      display: none;
+    }
+    .chapter.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       CHAPTER 1: VELVET STAGE CURTAINS ANIMATION
+       ========================================================================== */
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      z-index: 35;
+      transition: transform 1.45s cubic-bezier(0.65, 0, 0.25, 1), opacity 1.1s ease 0.45s;
+      background-size: 46px 100%;
+    }
+    .curtain-left {
+      left: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #072015 0px,
+          #134831 14px,
+          #1e5f42 22px,
+          #0d3523 34px,
+          #051910 46px
+        );
+      box-shadow: inset -12px 0 28px rgba(0, 0, 0, 0.65), 6px 0 20px rgba(0, 0, 0, 0.5);
+      border-right: 2px solid rgba(212, 175, 55, 0.55);
+    }
+    .curtain-right {
+      right: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #051910 0px,
+          #0d3523 12px,
+          #1e5f42 24px,
+          #134831 32px,
+          #072015 46px
+        );
+      box-shadow: inset 12px 0 28px rgba(0, 0, 0, 0.65), -6px 0 20px rgba(0, 0, 0, 0.5);
+      border-left: 2px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .curtains-opened .curtain-left {
+      transform: translateX(-96%) skewX(4deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .curtains-opened .curtain-right {
+      transform: translateX(96%) skewX(-4deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .curtains-opened .curtain-seal-layer {
+      opacity: 0;
+      transform: scale(1.18);
+      pointer-events: none;
+    }
+
+    .curtain-seal-layer {
+      transition: opacity 0.55s ease, transform 0.65s ease;
+    }
+
+    /* Gentle Floating & Breathing Animations */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.45), 0 0 36px rgba(212, 175, 55, 0.18); }
+      50% { box-shadow: 0 0 28px rgba(245, 225, 164, 0.8), 0 0 54px rgba(212, 175, 55, 0.35); }
+    }
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    .animate-float { animation: gentleFloat 4.2s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2.6s ease-in-out infinite; }
+    .animate-lantern { transform-origin: top center; animation: lanternSway 5s ease-in-out infinite; }
+
+    /* ==========================================================================
+       CHAPTER 2: STAGGERED UNFURL BLESSINGS
+       ========================================================================== */
+    .blessing-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .blessings-unfurled .blessing-line {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .blessings-unfurled .blessing-line:nth-child(1) { transition-delay: 0.08s; }
+    .blessings-unfurled .blessing-line:nth-child(2) { transition-delay: 0.22s; }
+    .blessings-unfurled .blessing-line:nth-child(3) { transition-delay: 0.36s; }
+    .blessings-unfurled .blessing-line:nth-child(4) { transition-delay: 0.50s; }
+    .blessings-unfurled .blessing-line:nth-child(5) { transition-delay: 0.64s; }
+    .blessings-unfurled .blessing-line:nth-child(6) { transition-delay: 0.78s; }
+    .blessings-unfurled .blessing-line:nth-child(7) { transition-delay: 0.92s; }
+
+    /* ==========================================================================
+       CHAPTER 4: BAROQUE ANTIQUE GOLD FRAME & SPARKLE ARC
+       ========================================================================== */
+    .baroque-frame {
+      position: relative;
+      padding: 13px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #8b641e 0%, #f4dc95 18%, #a67c2e 36%, #fce9b0 52%, #7d5714 70%, #e5c266 88%, #8b641e 100%);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.62),
+        0 0 28px rgba(212, 175, 55, 0.25),
+        inset 0 2px 4px rgba(255, 250, 224, 0.8),
+        inset 0 -3px 6px rgba(68, 44, 7, 0.85);
+    }
+    .baroque-frame-inner {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2.5px solid #593c0a;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.55);
+      background: #132c1f;
+    }
+
+    @keyframes sparkleArcSweep {
+      0% { stroke-dashoffset: 360; opacity: 0; }
+      25% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    .sparkle-arc-active {
+      animation: sparkleArcSweep 0.85s ease-out forwards;
+    }
+
+    /* ==========================================================================
+       CHAPTER 5: FLOATING GOLDEN HEARTS
+       ========================================================================== */
+    @keyframes floatHeartUp {
+      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-230px) scale(1.25) rotate(18deg); opacity: 0; }
+    }
+    .floating-heart {
+      position: absolute;
+      pointer-events: none;
+      z-index: 65;
+      animation: floatHeartUp 2.1s ease-out forwards;
+    }
+
+    /* Toast Notification inside Phone */
+    .gold-toast {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 95;
+      background: linear-gradient(135deg, rgba(16, 56, 38, 0.96), rgba(9, 34, 23, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      color: #f5e1a4;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .gold-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       OUTER STAGE: DESKTOP EMERALD BOKEH + CENTERED 9:16 PHONE SHELL
+       (Collapses seamlessly to 100vw x 100dvh on mobile devices < 540px)
+       ======================================================================== -->
+  <div class="stage-wrapper">
+
+    <!-- Ambient Bokeh Orbs (Desktop/Tablet Only) -->
+    <div class="desktop-bokeh" aria-hidden="true">
+      <div class="bokeh-orb" style="width:260px;height:260px;top:6%;left:8%;background:#d4af37;"></div>
+      <div class="bokeh-orb" style="width:320px;height:320px;bottom:8%;right:6%;background:#1f6847;animation-delay:-4s;"></div>
+      <div class="bokeh-orb" style="width:180px;height:180px;top:52%;left:14%;background:#f0a830;animation-delay:-7s;"></div>
+      <div class="bokeh-orb" style="width:210px;height:210px;top:16%;right:16%;background:#f5e1a4;animation-delay:-2s;"></div>
+    </div>
+
+    <!-- 9:16 Smartphone Hardware Frame -->
+    <div class="phone-frame" role="region" aria-label="Interactive Wedding Invitation Phone Preview">
+      <!-- Realistic Dynamic Island Speaker Bar (Desktop Frame Only) -->
+      <div class="phone-notch" aria-hidden="true">
+        <div class="phone-notch-cam"></div>
+      </div>
+
+      <!-- Inner Interactive 9:16 Screen -->
+      <main id="phoneScreen" class="phone-screen">
+
+        <!-- HTML5 Canvas Overlay: Continuous Drifting Fireflies + Interactive Click Stardust + Confetti -->
+        <canvas id="sparkleCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+        <!-- Custom Toast Notification (No alert() used anywhere) -->
+        <div id="goldToast" class="gold-toast" role="status" aria-live="polite"></div>
+
+        <!-- ==================================================================
+             TOP STORY PROGRESS BAR + SOUND TOGGLE HEADER
+             ================================================================== -->
+        <header class="absolute top-0 left-0 right-0 z-[70] px-3 pt-7 sm:pt-8 pb-2 bg-gradient-to-b from-black/65 via-black/25 to-transparent pointer-events-none">
+          <!-- 6-Segment Story Progress Bar -->
+          <div class="flex items-center gap-1.5 pointer-events-auto" id="progressBar" role="tablist" aria-label="Invitation Chapters">
+            <button data-goto="0" class="progress-seg h-[3px] flex-1 rounded-full bg-goldLight/30 overflow-hidden transition-all cursor-pointer p-0 border-0" aria-label="Chapter 1: Cover"><span class="block h-full w-full bg-gradient-to-r from-goldAntique via-goldLight to-goldAntique transition-transform origin-left"></span></button>
+            <button data-goto="1" class="progress-seg h-[3px] flex-1 rounded-full bg-goldLight/30 overflow-hidden transition-all cursor-pointer p-0 border-0" aria-label="Chapter 2: Blessings"><span class="block h-full w-full bg-gradient-to-r from-goldAntique via-goldLight to-goldAntique transition-transform origin-left"></span></button>
+            <button data-goto="2" class="progress-seg h-[3px] flex-1 rounded-full bg-goldLight/30 overflow-hidden transition-all cursor-pointer p-0 border-0" aria-label="Chapter 3: Events"><span class="block h-full w-full bg-gradient-to-r from-goldAntique via-goldLight to-goldAntique transition-transform origin-left"></span></button>
+            <button data-goto="3" class="progress-seg h-[3px] flex-1 rounded-full bg-goldLight/30 overflow-hidden transition-all cursor-pointer p-0 border-0" aria-label="Chapter 4: Gallery"><span class="block h-full w-full bg-gradient-to-r from-goldAntique via-goldLight to-goldAntique transition-transform origin-left"></span></button>
+            <button data-goto="4" class="progress-seg h-[3px] flex-1 rounded-full bg-goldLight/30 overflow-hidden transition-all cursor-pointer p-0 border-0" aria-label="Chapter 5: Story"><span class="block h-full w-full bg-gradient-to-r from-goldAntique via-goldLight to-goldAntique transition-transform origin-left"></span></button>
+            <button data-goto="5" class="progress-seg h-[3px] flex-1 rounded-full bg-goldLight/30 overflow-hidden transition-all cursor-pointer p-0 border-0" aria-label="Chapter 6: RSVP"><span class="block h-full w-full bg-gradient-to-r from-goldAntique via-goldLight to-goldAntique transition-transform origin-left"></span></button>
+          </div>
+
+          <!-- Header Monogram & Sound Control -->
+          <div class="flex items-center justify-between mt-2 pointer-events-auto">
+            <button id="headerMonogram" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldDeep/70 border border-goldAntique/40 backdrop-blur-md text-goldLight text-[10px] tracking-[0.18em] font-cinzel uppercase hover:border-goldLight transition cursor-pointer">
+              <span>S &amp; R</span>
+              <span class="text-goldAntique/70 font-inter text-[9px] tracking-normal" id="chapterLabel">1 / 6</span>
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              <!-- Prev / Next mini arrows -->
+              <button id="topPrevBtn" class="w-7 h-7 rounded-full bg-emeraldDeep/70 border border-goldAntique/35 backdrop-blur-md flex items-center justify-center text-goldLight hover:bg-emeraldMid transition cursor-pointer" aria-label="Previous Chapter" title="Previous">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button id="topNextBtn" class="w-7 h-7 rounded-full bg-emeraldDeep/70 border border-goldAntique/35 backdrop-blur-md flex items-center justify-center text-goldLight hover:bg-emeraldMid transition cursor-pointer" aria-label="Next Chapter" title="Next">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+              <!-- Web Audio Chime Sound Toggle -->
+              <button id="soundToggleBtn" class="w-7 h-7 rounded-full bg-emeraldDeep/75 border border-goldAntique/45 backdrop-blur-md flex items-center justify-center text-goldLight hover:bg-emeraldMid transition cursor-pointer" aria-label="Toggle Sound Effects" title="Toggle Chime Sound">
+                <!-- Muted icon shown by default until toggled or first tap -->
+                <svg id="soundIconOn" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+                <svg id="soundIconOff" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- ==================================================================
+             CHAPTER 1: GRAND CURTAIN REVEAL & ENCHANTED GARDEN COVER
+             ================================================================== -->
+        <section id="chapter-0" class="chapter active" aria-label="Cover and Grand Curtain Reveal">
+          <!-- Enchanted Sunlit Floral Garden Archway (Revealed Behind Curtains) -->
+          <div class="relative min-h-full w-full flex flex-col items-center justify-between pt-20 pb-20 px-4 overflow-hidden"
+               style="background: radial-gradient(circle at 50% 34%, #4f6b47 0%, #23472d 42%, #0c2c1d 82%, #071d13 100%);">
+
+            <!-- Sunlit Garden Archway, Roses, Hanging Lanterns & Marble Fountain SVG -->
+            <svg class="absolute inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="sunGlow" cx="50%" cy="35%" r="55%">
+                  <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.72" />
+                  <stop offset="45%" stop-color="#d9c68a" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#0b2e1e" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="archMarble" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7efe0" />
+                  <stop offset="50%" stop-color="#ded4be" />
+                  <stop offset="100%" stop-color="#b4aa93" />
+                </linearGradient>
+                <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5e1a4" />
+                  <stop offset="50%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#9b7021" />
+                </linearGradient>
+                <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff7c2" stop-opacity="0.95" />
+                  <stop offset="40%" stop-color="#f0a830" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#f0a830" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Sunlit Mist Glow -->
+              <rect width="360" height="640" fill="url(#sunGlow)" />
+
+              <!-- Background Garden Colonnade Pillars (Depth Layer) -->
+              <g opacity="0.34" fill="#d9d1bc">
+                <rect x="76" y="195" width="12" height="270" />
+                <rect x="272" y="195" width="12" height="270" />
+                <path d="M76 205 Q180 98 284 205" fill="none" stroke="#e4dcc7" stroke-width="10" />
+              </g>
+
+              <!-- Soft Stone Pathway & Grass Lawn -->
+              <path d="M0 500 Q180 465 360 500 L360 640 L0 640 Z" fill="#153822" />
+              <path d="M125 640 L156 508 L204 508 L235 640 Z" fill="#3a4c3b" opacity="0.7" />
+              <ellipse cx="180" cy="542" rx="28" ry="5" fill="#d8d1be" opacity="0.45" />
+              <ellipse cx="180" cy="566" rx="34" ry="6" fill="#d8d1be" opacity="0.42" />
+              <ellipse cx="180" cy="596" rx="42" ry="7" fill="#d8d1be" opacity="0.38" />
+
+              <!-- Shimmering Tiered Marble Fountain Silhouette -->
+              <g transform="translate(180, 442)" opacity="0.92">
+                <!-- Water spray shimmer -->
+                <path d="M0 -68 Q-12 -52 -18 -32 M0 -68 Q12 -52 18 -32 M0 -72 Q-5 -58 -8 -36 M0 -72 Q5 -58 8 -36" stroke="#fff7d6" stroke-width="1.3" fill="none" opacity="0.65" />
+                <!-- Top Bowl -->
+                <path d="M-16 -34 Q0 -26 16 -34 L10 -24 L-10 -24 Z" fill="url(#archMarble)" />
+                <rect x="-4" y="-24" width="8" height="22" fill="#d4cab4" />
+                <!-- Middle Bowl -->
+                <path d="M-32 -2 Q0 10 32 -2 L20 10 L-20 10 Z" fill="url(#archMarble)" />
+                <rect x="-7" y="10" width="14" height="28" fill="#cfc5ae" />
+                <!-- Base Pool -->
+                <ellipse cx="0" cy="40" rx="56" ry="12" fill="#e8e0ce" stroke="#b9ae95" stroke-width="2" />
+                <ellipse cx="0" cy="40" rx="48" ry="8" fill="#6b8f82" opacity="0.75" />
+                <ellipse cx="0" cy="40" rx="34" ry="4" fill="#fff5cc" opacity="0.32" />
+              </g>
+
+              <!-- Main Foreground Stone Floral Archway -->
+              <path d="M22 640 L22 230 C22 100 112 45 180 45 C248 45 338 100 338 230 L338 640 L306 640 L306 234 C306 124 234 78 180 78 C126 78 54 124 54 234 L54 640 Z"
+                    fill="url(#archMarble)" opacity="0.92" />
+              <path d="M38 640 L38 232 C38 112 118 62 180 62 C242 62 322 112 322 232 L322 640"
+                    fill="none" stroke="url(#goldTrim)" stroke-width="2" opacity="0.85" />
+
+              <!-- Hanging Glowing Golden Lanterns Left & Right -->
+              <g class="animate-lantern" transform="translate(52, 182)">
+                <line x1="0" y1="-34" x2="0" y2="0" stroke="#d4af37" stroke-width="1.5" />
+                <circle cx="0" cy="18" r="34" fill="url(#lanternGlow)" />
+                <path d="M-9 6 L9 6 L7 28 L-7 28 Z" fill="#fff3bd" stroke="#a67c2e" stroke-width="1.6" />
+                <path d="M-11 6 L0 -4 L11 6 Z" fill="#d4af37" />
+                <path d="M-8 28 L0 35 L8 28 Z" fill="#a67c2e" />
+              </g>
+              <g class="animate-lantern" style="animation-delay:-2.3s" transform="translate(308, 182)">
+                <line x1="0" y1="-34" x2="0" y2="0" stroke="#d4af37" stroke-width="1.5" />
+                <circle cx="0" cy="18" r="34" fill="url(#lanternGlow)" />
+                <path d="M-9 6 L9 6 L7 28 L-7 28 Z" fill="#fff3bd" stroke="#a67c2e" stroke-width="1.6" />
+                <path d="M-11 6 L0 -4 L11 6 Z" fill="#d4af37" />
+                <path d="M-8 28 L0 35 L8 28 Z" fill="#a67c2e" />
+              </g>
+
+              <!-- Lush Climbing Foliage & Blush/Ivory/Marigold Roses Along Arch & Foreground -->
+              <g opacity="0.96">
+                <!-- Top Foliage Clusters -->
+                <circle cx="52" cy="118" r="24" fill="#1b4d2e" />
+                <circle cx="88" cy="78" r="26" fill="#235c37" />
+                <circle cx="140" cy="56" r="22" fill="#1e5432" />
+                <circle cx="220" cy="56" r="22" fill="#1e5432" />
+                <circle cx="272" cy="78" r="26" fill="#235c37" />
+                <circle cx="308" cy="118" r="24" fill="#1b4d2e" />
+                <!-- Top Roses -->
+                <circle cx="62" cy="112" r="11" fill="#e8a9a9" />
+                <circle cx="62" cy="112" r="6" fill="#f7d1d1" />
+                <circle cx="96" cy="76" r="12" fill="#fbf3e2" />
+                <circle cx="136" cy="58" r="9" fill="#f0a830" />
+                <circle cx="226" cy="58" r="10" fill="#e8a9a9" />
+                <circle cx="268" cy="78" r="12" fill="#fbf3e2" />
+                <circle cx="298" cy="114" r="10" fill="#f0a830" />
+
+                <!-- Bottom Foreground Floral Garden Bed -->
+                <circle cx="24" cy="568" r="32" fill="#164228" />
+                <circle cx="68" cy="596" r="30" fill="#1f5333" />
+                <circle cx="336" cy="568" r="32" fill="#164228" />
+                <circle cx="292" cy="596" r="30" fill="#1f5333" />
+                <!-- Foreground Roses -->
+                <circle cx="34" cy="558" r="14" fill="#e3969c" />
+                <circle cx="34" cy="558" r="7" fill="#f9d4d7" />
+                <circle cx="68" cy="586" r="12" fill="#fbf2de" />
+                <circle cx="18" cy="602" r="11" fill="#f0a830" />
+                <circle cx="326" cy="560" r="14" fill="#e3969c" />
+                <circle cx="326" cy="560" r="7" fill="#f9d4d7" />
+                <circle cx="292" cy="588" r="12" fill="#f0a830" />
+                <circle cx="342" cy="606" r="11" fill="#fbf2de" />
+              </g>
+            </svg>
+
+            <!-- Soft Dark Scrim for Razor-Sharp Gold Typography Contrast -->
+            <div class="absolute inset-x-4 top-20 bottom-24 rounded-t-full bg-gradient-to-b from-emeraldDeep/70 via-emeraldDeep/45 to-emeraldDeep/75 blur-md pointer-events-none"></div>
+
+            <!-- Main Cover Typography & Countdown Content -->
+            <div class="relative z-10 flex flex-col items-center text-center w-full mt-4">
+              <span class="text-[10px] uppercase tracking-[0.34em] text-goldLight/90 font-inter font-medium mb-2">
+                With Blessings &amp; Love
+              </span>
+
+              <!-- SHIVANI Weds ROMIL -->
+              <h1 class="font-cinzel font-bold text-[34px] leading-none tracking-[0.06em] gold-text">
+                SHIVANI
+              </h1>
+              <div class="font-vibes text-[40px] leading-[0.85] text-goldLight my-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                Weds
+              </div>
+              <h2 class="font-cinzel font-bold text-[34px] leading-none tracking-[0.06em] gold-text">
+                ROMIL
+              </h2>
+
+              <!-- Ornate Gold Divider -->
+              <div class="flex items-center gap-2 my-3 w-44">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-goldAntique"></span>
+                <svg class="w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-goldAntique"></span>
+              </div>
+
+              <!-- Wedding Date Details -->
+              <p class="font-cormorant italic text-[16px] text-ivoryCream/95 tracking-wide">
+                The wedding is on
+              </p>
+              <p class="font-playfair font-semibold text-[15px] text-goldLight mt-0.5 tracking-wide drop-shadow">
+                Monday, December 14, 2026
+              </p>
+              <p class="font-inter text-[11px] uppercase tracking-[0.22em] text-ivoryCream/90 mt-0.5">
+                at 8:00 PM IST
+              </p>
+            </div>
+
+            <!-- Live Countdown Timer + Begin Journey CTA -->
+            <div class="relative z-10 w-full flex flex-col items-center gap-3.5 mb-2">
+              <!-- Countdown Glass Box -->
+              <div class="w-full max-w-[300px] rounded-2xl bg-emeraldDeep/75 border border-goldAntique/45 backdrop-blur-md px-3 py-2.5 shadow-xl">
+                <div class="text-[9px] uppercase tracking-[0.26em] text-goldLight/80 font-inter text-center mb-1.5">
+                  Counting Down To Forever
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 text-center" id="countdownGrid">
+                  <div class="rounded-xl bg-black/30 border border-goldAntique/25 py-1.5">
+                    <div id="cdDays" class="font-cinzel font-bold text-[18px] text-goldLight leading-tight">--</div>
+                    <div class="font-inter text-[8.5px] uppercase tracking-wider text-ivoryCream/75">Days</div>
+                  </div>
+                  <div class="rounded-xl bg-black/30 border border-goldAntique/25 py-1.5">
+                    <div id="cdHours" class="font-cinzel font-bold text-[18px] text-goldLight leading-tight">--</div>
+                    <div class="font-inter text-[8.5px] uppercase tracking-wider text-ivoryCream/75">Hours</div>
+                  </div>
+                  <div class="rounded-xl bg-black/30 border border-goldAntique/25 py-1.5">
+                    <div id="cdMins" class="font-cinzel font-bold text-[18px] text-goldLight leading-tight">--</div>
+                    <div class="font-inter text-[8.5px] uppercase tracking-wider text-ivoryCream/75">Mins</div>
+                  </div>
+                  <div class="rounded-xl bg-black/30 border border-goldAntique/25 py-1.5">
+                    <div id="cdSecs" class="font-cinzel font-bold text-[18px] text-goldLight leading-tight">--</div>
+                    <div class="font-inter text-[8.5px] uppercase tracking-wider text-ivoryCream/75">Secs</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pulsing CTA Button -->
+              <button id="beginJourneyBtn" class="gold-shimmer-btn animate-pulse-glow px-6 py-2.5 rounded-full font-inter font-semibold text-[12px] tracking-[0.16em] uppercase flex items-center gap-2 cursor-pointer border-0">
+                <span>Begin the Journey</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <!-- ==============================================================
+                 EMERALD VELVET STAGE CURTAIN OVERLAY (Parts on Tap!)
+                 ============================================================== -->
+            <div id="curtainWrapper" class="absolute inset-0 z-40 overflow-hidden">
+              <div class="curtain-panel curtain-left"></div>
+              <div class="curtain-panel curtain-right"></div>
+
+              <!-- Center Chandelier & Interactive Wax Seal Button -->
+              <div class="curtain-seal-layer absolute inset-0 z-40 flex flex-col items-center justify-between py-14 px-6 bg-gradient-to-b from-black/45 via-transparent to-black/60">
+                <!-- Glowing Gold Chandelier SVG -->
+                <svg class="w-40 h-28 drop-shadow-[0_6px_18px_rgba(240,168,48,0.5)] mt-2" viewBox="0 0 200 130" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="chandGlow" cx="50%" cy="60%" r="50%">
+                      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.7" />
+                      <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="100" cy="72" r="58" fill="url(#chandGlow)" />
+                  <!-- Chain & Stem -->
+                  <line x1="100" y1="0" x2="100" y2="85" stroke="#d4af37" stroke-width="2.5" />
+                  <!-- Upper Crown -->
+                  <path d="M84 36 Q100 24 116 36" fill="none" stroke="#f5e1a4" stroke-width="2" />
+                  <!-- Sweeping Arms -->
+                  <path d="M100 66 Q65 62 38 78 Q58 92 100 84" fill="none" stroke="#d4af37" stroke-width="2.2" />
+                  <path d="M100 66 Q135 62 162 78 Q142 92 100 84" fill="none" stroke="#d4af37" stroke-width="2.2" />
+                  <path d="M100 72 Q78 82 64 90 M100 72 Q122 82 136 90" fill="none" stroke="#f5e1a4" stroke-width="1.8" />
+                  <!-- Glowing Candle Flames -->
+                  <g fill="#fff6c7">
+                    <ellipse cx="38" cy="69" rx="3" ry="6" />
+                    <ellipse cx="64" cy="80" rx="2.6" ry="5.5" />
+                    <ellipse cx="100" cy="54" rx="3" ry="6" />
+                    <ellipse cx="136" cy="80" rx="2.6" ry="5.5" />
+                    <ellipse cx="162" cy="69" rx="3" ry="6" />
+                  </g>
+                  <!-- Hanging Crystal Drops -->
+                  <g fill="#f5e1a4" opacity="0.85">
+                    <polygon points="38,83 41,92 38,98 35,92" />
+                    <polygon points="64,95 66.5,103 64,109 61.5,103" />
+                    <polygon points="100,90 103.5,102 100,111 96.5,102" />
+                    <polygon points="136,95 138.5,103 136,109 133.5,103" />
+                    <polygon points="162,83 165,92 162,98 159,92" />
+                  </g>
+                </svg>
+
+                <!-- Center Monogram & Glowing Gold Seal CTA -->
+                <div class="flex flex-col items-center text-center my-auto">
+                  <div class="text-[10px] uppercase tracking-[0.34em] text-goldLight/85 font-inter mb-3">
+                    You Are Cordially Invited
+                  </div>
+
+                  <!-- Ornate Circular Gold Seal Button -->
+                  <button id="openCurtainBtn" class="group relative w-36 h-36 rounded-full flex flex-col items-center justify-center cursor-pointer border-0 bg-transparent animate-pulse-glow focus:outline-none" aria-label="Tap to Open Invitation">
+                    <!-- Outer scalloped ring -->
+                    <span class="absolute inset-0 rounded-full border-2 border-goldLight/80 bg-gradient-to-br from-[#c99b31] via-[#f4dc95] to-[#875f18] shadow-2xl transition-transform duration-300 group-hover:scale-105 group-active:scale-95"></span>
+                    <span class="absolute inset-2 rounded-full border border-emeraldDeep/40 bg-gradient-to-br from-[#144731] via-[#0c2f20] to-[#071e14] flex flex-col items-center justify-center px-3">
+                      <span class="font-cinzel text-[22px] font-bold gold-text leading-none">S &amp; R</span>
+                      <span class="h-[1px] w-10 bg-goldAntique/60 my-1.5"></span>
+                      <span class="font-inter text-[9.5px] font-semibold uppercase tracking-[0.14em] text-goldLight leading-snug">
+                        Tap to Open<br />Invitation ✨
+                      </span>
+                    </span>
+                  </button>
+
+                  <p class="font-cormorant italic text-[15px] text-ivoryCream/85 mt-4">
+                    Shivani &amp; Romil • Dec 14, 2026
+                  </p>
+                </div>
+
+                <!-- Subtle Musical Ensemble Silhouette Accent at Bottom -->
+                <div class="text-[10px] font-inter tracking-[0.2em] uppercase text-goldLight/60">
+                  Royal Emerald Edition
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 2: FAMILY BLESSINGS & FORMAL INVITATION
+             ================================================================== -->
+        <section id="chapter-1" class="chapter emerald-damask-bg" aria-label="Family Blessings and Formal Invitation">
+          <div class="relative min-h-full w-full flex flex-col items-center justify-center pt-20 pb-20 px-4">
+
+            <!-- Botanical Emerald Foliage Corner Accents -->
+            <svg class="absolute top-0 left-0 w-36 h-36 opacity-55 pointer-events-none" viewBox="0 0 140 140" aria-hidden="true">
+              <path d="M0 0 Q55 12 72 62 Q28 50 0 0Z" fill="#1f5c3a" />
+              <path d="M0 24 Q42 42 46 95 Q12 75 0 24Z" fill="#16452b" />
+              <path d="M22 0 Q72 24 102 18 Q65 44 22 0Z" fill="#2c6f47" />
+              <circle cx="42" cy="36" r="5" fill="#f5e1a4" opacity="0.6" />
+              <circle cx="20" cy="64" r="3.5" fill="#f0a830" opacity="0.7" />
+            </svg>
+            <svg class="absolute bottom-14 right-0 w-36 h-36 opacity-55 pointer-events-none rotate-180" viewBox="0 0 140 140" aria-hidden="true">
+              <path d="M0 0 Q55 12 72 62 Q28 50 0 0Z" fill="#1f5c3a" />
+              <path d="M0 24 Q42 42 46 95 Q12 75 0 24Z" fill="#16452b" />
+              <path d="M22 0 Q72 24 102 18 Q65 44 22 0Z" fill="#2c6f47" />
+            </svg>
+
+            <!-- Ornate Arched Cream Parchment Card Wrapper -->
+            <div id="blessingsCard" class="relative w-full max-w-[328px] mt-3">
+
+              <!-- Sculpted Satin Sage/Olive Green Ribbon Bow SVG Across Top -->
+              <svg class="relative z-20 w-52 h-16 mx-auto -mb-7 drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]" viewBox="0 0 240 80" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sageRibbon" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#87a37e" />
+                    <stop offset="48%" stop-color="#53724d" />
+                    <stop offset="100%" stop-color="#354f31" />
+                  </linearGradient>
+                  <linearGradient id="sageLight" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#b4cca9" />
+                    <stop offset="100%" stop-color="#5c7d55" />
+                  </linearGradient>
+                </defs>
+                <!-- Ribbon Tails -->
+                <path d="M110 42 L68 74 L84 74 L118 46 Z" fill="url(#sageRibbon)" />
+                <path d="M130 42 L172 74 L156 74 L122 46 Z" fill="url(#sageRibbon)" />
+                <!-- Left Loop -->
+                <path d="M118 38 C82 8, 34 16, 46 42 C54 58, 92 52, 118 42 Z" fill="url(#sageLight)" stroke="#2c4428" stroke-width="1" />
+                <path d="M115 39 C88 22, 58 26, 60 39 C64 46, 94 46, 115 41 Z" fill="#3a5535" opacity="0.45" />
+                <!-- Right Loop -->
+                <path d="M122 38 C158 8, 206 16, 194 42 C186 58, 148 52, 122 42 Z" fill="url(#sageLight)" stroke="#2c4428" stroke-width="1" />
+                <path d="M125 39 C152 22, 182 26, 180 39 C176 46, 146 46, 125 41 Z" fill="#3a5535" opacity="0.45" />
+                <!-- Center Knot with Gold Trim -->
+                <rect x="110" y="29" width="20" height="22" rx="7" fill="url(#sageRibbon)" stroke="#d4af37" stroke-width="1.3" />
+              </svg>
+
+              <!-- Arched Cream Parchment Card -->
+              <div class="parchment-card relative rounded-t-[140px] rounded-b-[26px] px-5 pt-10 pb-6 text-center overflow-hidden">
+                <!-- Inner Gold Filigree Arch Border -->
+                <div class="absolute inset-2.5 rounded-t-[132px] rounded-b-[20px] border border-goldAntique/65 pointer-events-none"></div>
+                <div class="absolute inset-[14px] rounded-t-[128px] rounded-b-[16px] border border-dashed border-goldDeep/30 pointer-events-none"></div>
+
+                <!-- Golden Lord Ganesha SVG Motif -->
+                <div class="relative z-10 flex justify-center mb-1.5">
+                  <svg class="w-11 h-11 drop-shadow-sm" viewBox="0 0 64 64" aria-label="Lord Ganesha Emblem">
+                    <defs>
+                      <linearGradient id="ganeshGold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#8c6216" />
+                        <stop offset="50%" stop-color="#d4af37" />
+                        <stop offset="100%" stop-color="#7c5512" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Decorative Aura -->
+                    <circle cx="32" cy="32" r="28" fill="none" stroke="url(#ganeshGold)" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.7" />
+                    <!-- Crown (Mukut) -->
+                    <path d="M24 17 Q32 6 40 17 Z" fill="url(#ganeshGold)" />
+                    <circle cx="32" cy="7" r="2" fill="#b88928" />
+                    <!-- Ears -->
+                    <path d="M22 21 C12 19, 10 31, 18 35 C20 36, 22 33, 22 30" fill="none" stroke="url(#ganeshGold)" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M42 21 C52 19, 54 31, 46 35 C44 36, 42 33, 42 30" fill="none" stroke="url(#ganeshGold)" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- Head & Curved Trunk -->
+                    <path d="M23 21 Q32 16 41 21 C43 28, 39 34, 34 36 C31 38, 30 43, 35 45 C39 46, 41 43, 39 41" fill="none" stroke="url(#ganeshGold)" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Tilak -->
+                    <path d="M32 21 L32 25 M29.5 23 L34.5 23" stroke="#9e6d18" stroke-width="1.3" stroke-linecap="round" />
+                    <!-- Sacred Base Flourish -->
+                    <path d="M21 51 Q32 56 43 51" fill="none" stroke="url(#ganeshGold)" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <!-- Interactive Unfurl Overlay (Visible Until Tapped) -->
+                <div id="blessingSealOverlay" class="relative z-20 py-8 flex flex-col items-center justify-center transition-all duration-500">
+                  <p class="font-devanagari text-[13px] font-semibold text-goldDeep mb-3">|| श्री गणेशाय नमः ||</p>
+                  <p class="font-cormorant italic text-[15px] text-emeraldDeep/85 max-w-[230px] mb-5">
+                    Tap the royal seal to unfurl the sacred blessings &amp; formal wedding invitation
+                  </p>
+                  <button id="unfurlBlessingsBtn" class="gold-shimmer-btn px-5 py-2.5 rounded-full font-inter font-semibold text-[11px] uppercase tracking-[0.15em] cursor-pointer border-0 flex items-center gap-2">
+                    <span>Tap to Unfurl Blessings</span>
+                    <span>✨</span>
+                  </button>
+                </div>
+
+                <!-- Full Formal Invitation Text (Staggered Reveal on Tap) -->
+                <div id="blessingContent" class="hidden relative z-10 space-y-2 px-1">
+                  <!-- Sanskrit Shloka -->
+                  <div class="blessing-line">
+                    <p class="font-devanagari text-[12px] font-bold text-[#8a6116] tracking-wide">
+                      || श्री गणेशाय नमः ||
+                    </p>
+                    <p class="font-devanagari text-[10.5px] leading-[1.6] text-[#4c3a1a] mt-0.5">
+                      मंगलम् भगवान विष्णु, मंगलम् गरुड़ध्वजः ।<br />
+                      मंगलम् पुण्डरीकाक्षः, मंगलाय तनो हरिः ॥
+                    </p>
+                  </div>
+
+                  <!-- Delicate Divider -->
+                  <div class="blessing-line flex items-center justify-center gap-2 py-0.5">
+                    <span class="h-[1px] w-12 bg-goldAntique/55"></span>
+                    <span class="text-goldDeep text-[10px]">❖</span>
+                    <span class="h-[1px] w-12 bg-goldAntique/55"></span>
+                  </div>
+
+                  <!-- Grandparents Blessings -->
+                  <div class="blessing-line">
+                    <p class="font-cormorant italic text-[12px] text-[#5c4b2e] leading-snug">
+                      With the Heavenly blessings of
+                    </p>
+                    <p class="font-playfair font-semibold text-[12px] text-[#2d3b27] leading-snug">
+                      Late Smt. Indra Devi &amp; Late Sh. Ram Yatan Sharma
+                    </p>
+                  </div>
+
+                  <!-- Bride's Parents Request -->
+                  <div class="blessing-line pt-0.5">
+                    <p class="font-playfair font-bold text-[12.5px] text-[#17402c] leading-snug">
+                      Mrs. Anita &amp; Col Dharmendra Kumar (Retd)
+                    </p>
+                    <p class="font-cormorant text-[12.5px] text-[#4a3c22] leading-snug mt-0.5">
+                      request your gracious presence &amp; blessings on the auspicious occasion of the Wedding Ceremony of their beloved daughter
+                    </p>
+                  </div>
+
+                  <!-- Couple Names Highlight -->
+                  <div class="blessing-line py-1">
+                    <div class="font-vibes text-[34px] leading-none gold-text-dark">Shivani</div>
+                    <div class="font-cormorant italic text-[12px] uppercase tracking-[0.25em] text-[#7a5a1c] my-0.5">With</div>
+                    <div class="font-vibes text-[34px] leading-none gold-text-dark">Romil</div>
+                  </div>
+
+                  <!-- Groom's Parents & Grandparents -->
+                  <div class="blessing-line pt-0.5 space-y-0.5">
+                    <p class="font-cormorant font-semibold text-[11.5px] text-[#3a301e] leading-tight">
+                      (S/o Mrs. Vineeta Hotwani &amp; Mr. Pratap Hotwani)
+                    </p>
+                    <p class="font-cormorant italic text-[11px] text-[#5e4d2f] leading-tight">
+                      (Grand S/o Late Smt. Lakshmi &amp; Late Sh. Ramchand Hotwani)
+                    </p>
+                  </div>
+
+                  <!-- Quick Next Prompt -->
+                  <div class="blessing-line pt-2">
+                    <button data-goto="2" class="px-4 py-1.5 rounded-full bg-emeraldDeep text-goldLight font-inter text-[10px] uppercase tracking-[0.16em] hover:bg-emeraldMid transition cursor-pointer border border-goldAntique/50">
+                      View Wedding Events →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 3: WEDDING EVENTS (INTERACTIVE SLIDING SCALLOPED CARDS)
+             ================================================================== -->
+        <section id="chapter-2" class="chapter emerald-damask-bg" aria-label="Wedding Events Schedule">
+          <div class="relative min-h-full w-full flex flex-col items-center justify-between pt-20 pb-20 px-4">
+
+            <!-- Olive Velvet Flowers & Bright Golden Marigolds in Corners -->
+            <svg class="absolute top-12 -left-4 w-28 h-28 pointer-events-none opacity-90" viewBox="0 0 120 120" aria-hidden="true">
+              <!-- Velvet Olive Flower -->
+              <g transform="translate(36,42)">
+                <ellipse cx="0" cy="-22" rx="11" ry="20" fill="#295232" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="20" cy="-8" rx="11" ry="20" transform="rotate(68 20 -8)" fill="#244a2d" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="14" cy="18" rx="11" ry="20" transform="rotate(140 14 18)" fill="#1f4227" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="-14" cy="18" rx="11" ry="20" transform="rotate(-140 -14 18)" fill="#244a2d" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="-20" cy="-8" rx="11" ry="20" transform="rotate(-68 -20 -8)" fill="#295232" stroke="#d4af37" stroke-width="0.6" />
+                <circle cx="0" cy="0" r="8" fill="#f5e1a4" opacity="0.85" />
+              </g>
+              <!-- Bright Marigold -->
+              <g transform="translate(82,24)">
+                <circle cx="0" cy="0" r="15" fill="#e68a19" />
+                <circle cx="0" cy="0" r="11" fill="#f5b335" stroke="#d97a12" stroke-dasharray="3 2" stroke-width="2" />
+                <circle cx="0" cy="0" r="5" fill="#ffd86b" />
+              </g>
+            </svg>
+            <svg class="absolute bottom-14 -right-4 w-32 h-32 pointer-events-none opacity-90 rotate-180" viewBox="0 0 120 120" aria-hidden="true">
+              <g transform="translate(36,42)">
+                <ellipse cx="0" cy="-22" rx="11" ry="20" fill="#295232" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="20" cy="-8" rx="11" ry="20" transform="rotate(68 20 -8)" fill="#244a2d" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="14" cy="18" rx="11" ry="20" transform="rotate(140 14 18)" fill="#1f4227" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="-14" cy="18" rx="11" ry="20" transform="rotate(-140 -14 18)" fill="#244a2d" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="-20" cy="-8" rx="11" ry="20" transform="rotate(-68 -20 -8)" fill="#295232" stroke="#d4af37" stroke-width="0.6" />
+                <circle cx="0" cy="0" r="8" fill="#f5e1a4" opacity="0.85" />
+              </g>
+              <g transform="translate(86,28)">
+                <circle cx="0" cy="0" r="16" fill="#e68a19" />
+                <circle cx="0" cy="0" r="12" fill="#f5b335" stroke="#d97a12" stroke-dasharray="3 2" stroke-width="2" />
+                <circle cx="0" cy="0" r="5" fill="#ffd86b" />
+              </g>
+            </svg>
+
+            <!-- Section Heading & 3 Clickable Event Pills -->
+            <div class="relative z-10 w-full flex flex-col items-center">
+              <span class="text-[9.5px] font-inter uppercase tracking-[0.28em] text-goldLight/80">The Celebrations</span>
+              <h2 class="font-cinzel font-bold text-[20px] gold-text mt-0.5">Wedding Itinerary</h2>
+
+              <!-- Clickable Event Selector Pills -->
+              <div class="flex items-center gap-1.5 mt-3 p-1 rounded-full bg-black/35 border border-goldAntique/35 backdrop-blur-md" role="tablist" aria-label="Select Wedding Event">
+                <button data-event="0" class="event-pill px-3.5 py-1.5 rounded-full font-inter text-[10.5px] font-semibold tracking-wider uppercase transition cursor-pointer border-0">
+                  Haldi
+                </button>
+                <button data-event="1" class="event-pill px-3.5 py-1.5 rounded-full font-inter text-[10.5px] font-semibold tracking-wider uppercase transition cursor-pointer border-0">
+                  Sangeet
+                </button>
+                <button data-event="2" class="event-pill px-3.5 py-1.5 rounded-full font-inter text-[10.5px] font-semibold tracking-wider uppercase transition cursor-pointer border-0">
+                  Wedding
+                </button>
+              </div>
+            </div>
+
+            <!-- Sliding Scalloped Cream Event Card + Side Arrows -->
+            <div class="relative z-10 w-full max-w-[322px] my-auto flex items-center justify-center">
+              <!-- Prev Event Arrow -->
+              <button id="prevEventBtn" class="absolute -left-2 z-20 w-8 h-8 rounded-full bg-emeraldDeep/90 border border-goldAntique/65 text-goldLight flex items-center justify-center shadow-lg hover:scale-105 transition cursor-pointer" aria-label="Previous Event">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+
+              <!-- Scalloped Parchment Card Container -->
+              <div id="eventCardShell" class="w-full mx-3 transition-all duration-300">
+                <div class="parchment-card relative rounded-[28px] px-5 py-6 text-center border-2 border-goldAntique/60"
+                     style="box-shadow: 0 18px 40px rgba(0,0,0,0.52), 0 0 0 5px rgba(251,247,238,0.16), inset 0 0 0 1.5px rgba(212,175,55,0.45);">
+
+                  <!-- Decorative Scalloped Corner Dots -->
+                  <span class="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full border border-goldAntique/70"></span>
+                  <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full border border-goldAntique/70"></span>
+                  <span class="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full border border-goldAntique/70"></span>
+                  <span class="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full border border-goldAntique/70"></span>
+
+                  <!-- Golden Ganesh Emblem at Top -->
+                  <div class="flex justify-center mb-1.5">
+                    <svg class="w-10 h-10" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle cx="32" cy="32" r="27" fill="none" stroke="#b88928" stroke-width="1" stroke-dasharray="2 3" opacity="0.6" />
+                      <path d="M25 18 Q32 8 39 18 Z" fill="#b88928" />
+                      <path d="M22 22 C13 20, 12 31, 19 35" fill="none" stroke="#b88928" stroke-width="2.1" stroke-linecap="round" />
+                      <path d="M42 22 C51 20, 52 31, 45 35" fill="none" stroke="#b88928" stroke-width="2.1" stroke-linecap="round" />
+                      <path d="M24 22 Q32 17 40 22 C42 28, 38 34, 34 36 C31 38, 30 43, 35 45 C39 46, 40 43, 38 41" fill="none" stroke="#a67c2e" stroke-width="2.4" stroke-linecap="round" />
+                      <path d="M22 50 Q32 55 42 50" fill="none" stroke="#b88928" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </div>
+
+                  <!-- Dynamic Event Badge -->
+                  <div id="evTag" class="inline-block px-3 py-0.5 rounded-full bg-amber-100/90 border border-goldAntique/40 font-inter text-[9px] font-semibold uppercase tracking-[0.2em] text-[#855a10] mb-1.5">
+                    Day One • Afternoon
+                  </div>
+
+                  <!-- Dynamic Event Title -->
+                  <h3 id="evTitle" class="font-vibes text-[36px] leading-[1.05] gold-text-dark px-1">
+                    Haldi Ceremony
+                  </h3>
+
+                  <!-- Dynamic Subtitle -->
+                  <p id="evSubtitle" class="font-cormorant italic text-[14.5px] text-[#4d3f26] leading-snug mt-2 px-2">
+                    Join us in the Wedding madness with a pinch of Haldi, Dance &amp; Masti
+                  </p>
+
+                  <!-- Gold Divider -->
+                  <div class="flex items-center justify-center gap-2 my-3">
+                    <span class="h-[1px] w-12 bg-goldAntique/55"></span>
+                    <span class="text-goldDeep text-[11px]">✦</span>
+                    <span class="h-[1px] w-12 bg-goldAntique/55"></span>
+                  </div>
+
+                  <!-- Date & Time -->
+                  <div class="space-y-0.5">
+                    <div id="evDate" class="font-playfair font-bold text-[14px] text-[#17402c]">
+                      13th December 2026 | Sunday
+                    </div>
+                    <div id="evTime" class="font-inter font-semibold text-[11.5px] tracking-[0.14em] uppercase text-[#8a6016]">
+                      At 01:00 PM
+                    </div>
+                  </div>
+
+                  <!-- Venue -->
+                  <div class="mt-3 pt-2.5 border-t border-goldAntique/30">
+                    <div class="font-vibes text-[20px] text-[#8a6016] leading-none">Venue</div>
+                    <div id="evVenue" class="font-cormorant font-bold text-[15px] text-[#283823] mt-0.5 leading-snug">
+                      Ambria Exotica – Pool Side
+                    </div>
+                  </div>
+
+                  <!-- Interactive Action Buttons: Get Directions & Save to Calendar -->
+                  <div class="grid grid-cols-2 gap-2 mt-4">
+                    <a id="evMapLink"
+                       href="https://www.google.com/maps/search/?api=1&query=Ambria+Exotica+Sector+27+Dwarka+New+Delhi"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-emeraldDeep text-goldLight font-inter font-medium text-[10px] tracking-wide hover:bg-emeraldMid transition shadow-sm no-underline">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                      <span>Get Directions</span>
+                    </a>
+                    <button id="evCalendarBtn" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-[#efe3c4] border border-goldAntique/65 text-[#49340e] font-inter font-semibold text-[10px] tracking-wide hover:bg-[#e7d4a7] transition cursor-pointer">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                      <span>Save to Calendar</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Next Event Arrow -->
+              <button id="nextEventBtn" class="absolute -right-2 z-20 w-8 h-8 rounded-full bg-emeraldDeep/90 border border-goldAntique/65 text-goldLight flex items-center justify-center shadow-lg hover:scale-105 transition cursor-pointer" aria-label="Next Event">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <!-- Event Indicator Dots -->
+            <div class="relative z-10 flex items-center gap-2 mb-1">
+              <span data-evdot="0" class="ev-dot h-1.5 w-6 rounded-full bg-goldLight transition-all"></span>
+              <span data-evdot="1" class="ev-dot h-1.5 w-2 rounded-full bg-goldLight/35 transition-all"></span>
+              <span data-evdot="2" class="ev-dot h-1.5 w-2 rounded-full bg-goldLight/35 transition-all"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 4: COUPLE MOMENTS GALLERY (ORNATE BAROQUE GOLD FRAME)
+             ================================================================== -->
+        <section id="chapter-3" class="chapter emerald-damask-bg" aria-label="Couple Moments Gallery">
+          <div class="relative min-h-full w-full flex flex-col items-center justify-between pt-20 pb-20 px-4">
+
+            <!-- Title -->
+            <div class="relative z-10 text-center">
+              <span class="text-[9.5px] font-inter uppercase tracking-[0.28em] text-goldLight/80">Cherished Memories</span>
+              <h2 class="font-cinzel font-bold text-[20px] gold-text mt-0.5">Couple Moments</h2>
+              <p class="font-cormorant italic text-[13px] text-ivoryCream/80">Tap the golden frame to glide through memories</p>
+            </div>
+
+            <!-- Baroque Gold Picture Frame with Emerald Satin Bow -->
+            <div class="relative z-10 w-full max-w-[306px] my-auto">
+
+              <!-- Emerald Satin Bow Perched on Top-Right Corner of Frame -->
+              <svg class="absolute -top-6 -right-3 z-30 w-24 h-16 drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)] pointer-events-none rotate-[12deg]" viewBox="0 0 140 90" aria-hidden="true">
+                <path d="M68 42 L44 82 L58 80 L74 48 Z" fill="#174a31" />
+                <path d="M74 42 L102 80 L88 82 L70 48 Z" fill="#103824" />
+                <path d="M68 38 C40 10, 10 24, 22 44 C30 56, 54 50, 68 42 Z" fill="#236645" stroke="#d4af37" stroke-width="0.9" />
+                <path d="M72 38 C100 10, 130 24, 118 44 C110 56, 86 50, 72 42 Z" fill="#1d573a" stroke="#d4af37" stroke-width="0.9" />
+                <rect x="61" y="30" width="18" height="19" rx="6" fill="#133d28" stroke="#f5e1a4" stroke-width="1.2" />
+              </svg>
+
+              <!-- Marigold & Leaf Accent on Bottom-Left of Frame -->
+              <svg class="absolute -bottom-5 -left-4 z-30 w-20 h-20 pointer-events-none drop-shadow-lg" viewBox="0 0 90 90" aria-hidden="true">
+                <ellipse cx="26" cy="54" rx="18" ry="9" transform="rotate(-35 26 54)" fill="#1d5235" stroke="#d4af37" stroke-width="0.6" />
+                <ellipse cx="48" cy="68" rx="18" ry="9" transform="rotate(15 48 68)" fill="#16422a" stroke="#d4af37" stroke-width="0.6" />
+                <circle cx="34" cy="56" r="15" fill="#e68917" />
+                <circle cx="34" cy="56" r="11" fill="#f7ba3b" stroke="#cf710e" stroke-dasharray="3 2" stroke-width="2" />
+                <circle cx="34" cy="56" r="4.5" fill="#ffe180" />
+              </svg>
+
+              <!-- Golden Sparkle Arc Transition SVG -->
+              <svg class="absolute -inset-4 z-30 w-[calc(100%+32px)] h-[calc(100%+32px)] pointer-events-none" viewBox="0 0 340 320" aria-hidden="true">
+                <path id="gallerySparkleArc" d="M20 260 Q170 -20 320 120" fill="none" stroke="#fff3be" stroke-width="3" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360" opacity="0" style="filter: drop-shadow(0 0 8px #f5e1a4);" />
+              </svg>
+
+              <!-- Ornate Baroque Frame -->
+              <div id="galleryFrameBtn" class="baroque-frame cursor-pointer transition-transform active:scale-[0.985]" role="button" tabindex="0" aria-label="Next Couple Memory">
+                <!-- Ornate Gold Corner Medallions -->
+                <span class="absolute -top-1 -left-1 w-5 h-5 rounded-full bg-gradient-to-br from-goldLight to-goldDeep border border-amber-900/40 shadow"></span>
+                <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-br from-goldLight to-goldDeep border border-amber-900/40 shadow"></span>
+
+                <div class="baroque-frame-inner aspect-[4/3.6] w-full">
+                  <!-- Rendered Photo OR Artistic Romantic SVG Scene -->
+                  <div id="galleryVisual" class="w-full h-full transition-opacity duration-300"></div>
+
+                  <!-- Subtle Vignette & Caption Bar -->
+                  <div class="absolute inset-x-0 bottom-0 px-3.5 py-2.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex items-end justify-between">
+                    <div>
+                      <div id="galleryCaption" class="font-playfair font-semibold text-[13.5px] text-goldLight leading-tight">
+                        A Walk Toward Forever
+                      </div>
+                      <div id="gallerySubcaption" class="font-cormorant italic text-[11.5px] text-ivoryCream/85">
+                        Hand in hand under golden skies
+                      </div>
+                    </div>
+                    <span id="galleryCounter" class="font-inter text-[10px] text-goldLight/90 bg-black/50 px-2 py-0.5 rounded-full border border-goldAntique/40">
+                      1 / 3
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Frame Controls Row -->
+              <div class="flex items-center justify-center gap-3 mt-4">
+                <button id="prevPhotoBtn" class="w-8 h-8 rounded-full bg-emeraldDeep/85 border border-goldAntique/55 text-goldLight flex items-center justify-center hover:bg-emeraldMid transition cursor-pointer" aria-label="Previous Moment">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <div id="galleryDots" class="flex items-center gap-1.5"></div>
+                <button id="nextPhotoBtn" class="w-8 h-8 rounded-full bg-emeraldDeep/85 border border-goldAntique/55 text-goldLight flex items-center justify-center hover:bg-emeraldMid transition cursor-pointer" aria-label="Next Moment">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Discreet Upload Your Own Photos Tool -->
+            <!-- <div class="relative z-10 flex items-center gap-2">
+              <input id="photoUploadInput" type="file" accept="image/*" multiple class="hidden" />
+              <button id="triggerUploadBtn" class="px-3.5 py-1.5 rounded-full bg-emeraldDeep/80 border border-goldAntique/45 text-goldLight font-inter text-[10.5px] tracking-wide hover:bg-emeraldMid transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>Upload Your Own Photos</span>
+              </button>
+              <button id="resetPhotosBtn" class="hidden px-2.5 py-1.5 rounded-full bg-black/40 border border-goldAntique/30 text-ivoryCream/80 font-inter text-[10px] hover:text-goldLight transition cursor-pointer">
+                Reset
+              </button>
+            </div> -->
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 5: MEET THE COUPLE (#ShivaniWedsRomil)
+             ================================================================== -->
+        <section id="chapter-4" class="chapter" aria-label="Meet the Couple Story">
+          <div id="storyContainer" class="relative min-h-full w-full flex flex-col items-center justify-between pt-20 pb-20 px-5 overflow-hidden"
+               style="background: radial-gradient(circle at 50% 30%, #44664d 0%, #1d422d 50%, #0b2619 100%);">
+
+            <!-- Flowing Ivory Draped Curtains, White Rose Garlands & Antique Crystal Chandelier SVG -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="ivoryDrapeL" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f9f5ec" stop-opacity="0.96" />
+                  <stop offset="65%" stop-color="#e9e1cf" stop-opacity="0.82" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="ivoryDrapeR" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#f9f5ec" stop-opacity="0.96" />
+                  <stop offset="65%" stop-color="#e9e1cf" stop-opacity="0.82" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Left & Right Ivory Flowing Curtains -->
+              <path d="M0 0 L105 0 Q55 180 46 370 Q42 520 75 640 L0 640 Z" fill="url(#ivoryDrapeL)" />
+              <path d="M360 0 L255 0 Q305 180 314 370 Q318 520 285 640 L360 640 Z" fill="url(#ivoryDrapeR)" />
+              <!-- Subtle Marble Columns -->
+              <rect x="0" y="130" width="22" height="510" fill="#e5decb" opacity="0.55" />
+              <rect x="338" y="130" width="22" height="510" fill="#e5decb" opacity="0.55" />
+
+              <!-- Top Crystal Chandelier -->
+              <g transform="translate(180, 48)" opacity="0.92">
+                <line x1="0" y1="-48" x2="0" y2="28" stroke="#f5e1a4" stroke-width="1.8" />
+                <path d="M0 16 Q-24 14 -38 26 Q-20 34 0 28 Q20 34 38 26 Q24 14 0 16 Z" fill="none" stroke="#f5e1a4" stroke-width="1.5" />
+                <circle cx="-38" cy="21" r="3" fill="#fff7d1" />
+                <circle cx="0" cy="10" r="3" fill="#fff7d1" />
+                <circle cx="38" cy="21" r="3" fill="#fff7d1" />
+                <polygon points="0,30 3,40 0,46 -3,40" fill="#fff8de" opacity="0.9" />
+              </g>
+
+              <!-- White Rose Garland Arch -->
+              <g>
+                <circle cx="36" cy="48" r="18" fill="#1e4d30" />
+                <circle cx="72" cy="30" r="16" fill="#275f3b" />
+                <circle cx="324" cy="48" r="18" fill="#1e4d30" />
+                <circle cx="288" cy="30" r="16" fill="#275f3b" />
+                <circle cx="32" cy="52" r="10" fill="#fffaf0" />
+                <circle cx="56" cy="36" r="9" fill="#f7ecd8" />
+                <circle cx="82" cy="24" r="8" fill="#fffaf0" />
+                <circle cx="328" cy="52" r="10" fill="#fffaf0" />
+                <circle cx="304" cy="36" r="9" fill="#f7ecd8" />
+                <circle cx="278" cy="24" r="8" fill="#fffaf0" />
+              </g>
+            </svg>
+
+            <!-- Heading -->
+            <div class="relative z-10 text-center mt-5">
+              <h2 class="font-vibes text-[44px] leading-none gold-text drop-shadow-[0_3px_10px_rgba(0,0,0,0.45)]">
+                Meet the Couple
+              </h2>
+              <p class="font-inter text-[9.5px] uppercase tracking-[0.22em] text-goldLight/80 mt-1">
+                Tap each chapter to reveal our story
+              </p>
+            </div>
+
+            <!-- Interactive Tap-to-Reveal Story Stanzas -->
+            <div class="relative z-10 w-full max-w-[294px] space-y-2.5 my-auto" id="storyStack">
+              <!-- Stanza 1 (Revealed by default) -->
+              <div data-stanza="0" class="story-card revealed rounded-2xl px-4 py-3 bg-emeraldDeep/70 border border-goldAntique/55 backdrop-blur-md text-center cursor-pointer transition-all duration-300 shadow-lg">
+                <p class="font-cormorant text-[15px] leading-relaxed text-ivoryCream">
+                  “Some beautiful stories begin with a simple introduction and unfold into something truly special.”
+                </p>
+              </div>
+
+              <!-- Stanza 2 (Tap to reveal) -->
+              <div data-stanza="1" class="story-card rounded-2xl px-4 py-3 bg-emeraldDeep/55 border border-goldAntique/35 backdrop-blur-md text-center cursor-pointer transition-all duration-300 shadow-md hover:border-goldLight/70">
+                <div class="story-locked flex items-center justify-center gap-2 py-1 text-goldLight font-inter text-[10.5px] uppercase tracking-[0.16em]">
+                  <span>✨ Tap to Reveal Chapter II</span>
+                </div>
+                <p class="story-text hidden font-cormorant text-[15px] leading-relaxed text-ivoryCream">
+                  “As two families came together, so did two hearts, discovering a connection built on love, trust, and shared dreams.”
+                </p>
+              </div>
+
+              <!-- Stanza 3 (Tap to reveal) -->
+              <div data-stanza="2" class="story-card rounded-2xl px-4 py-3 bg-emeraldDeep/55 border border-goldAntique/35 backdrop-blur-md text-center cursor-pointer transition-all duration-300 shadow-md hover:border-goldLight/70">
+                <div class="story-locked flex items-center justify-center gap-2 py-1 text-goldLight font-inter text-[10.5px] uppercase tracking-[0.16em]">
+                  <span>✨ Tap to Reveal Chapter III</span>
+                </div>
+                <p class="story-text hidden font-cormorant text-[15px] leading-relaxed text-ivoryCream">
+                  “And now, we're ready to begin our forever, one beautiful chapter at a time.”
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Hashtag Copy Badge & Send Blessings Counter -->
+            <div class="relative z-10 flex flex-col items-center gap-2.5 mb-1">
+              <!-- Clickable Hashtag Badge -->
+              <button id="copyHashtagBtn" class="px-4 py-1.5 rounded-full bg-black/40 border border-goldAntique/55 text-goldLight font-playfair italic text-[14px] tracking-wide hover:bg-emeraldDeep/85 transition flex items-center gap-1.5 cursor-pointer shadow">
+                <span>#ShivaniWedsRomil</span>
+                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+
+              <!-- Interactive Send Blessings Button -->
+              <button id="sendBlessingsBtn" class="gold-shimmer-btn px-5 py-2 rounded-full font-inter font-semibold text-[11px] tracking-[0.1em] uppercase flex items-center gap-2 cursor-pointer border-0">
+                <span>Send Blessings &amp; Love 💛</span>
+                <span id="blessingCountBadge" class="px-2 py-0.5 rounded-full bg-emeraldDeep text-goldLight text-[10px] font-bold">108</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             CHAPTER 6: JOIN THE CELEBRATION & INTERACTIVE RSVP
+             ================================================================== -->
+        <section id="chapter-5" class="chapter" aria-label="Join the Celebration and RSVP">
+          <div class="relative min-h-full w-full flex flex-col items-center justify-between pt-20 pb-20 px-5 overflow-hidden"
+               style="background: radial-gradient(circle at 50% 35%, #5b7b56 0%, #244b32 48%, #0a2417 100%);">
+
+            <!-- Sunlit Garden Archway with Ivory Curtains, White Roses & Warm Fairy Lights -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="windowSun" cx="50%" cy="38%" r="48%">
+                  <stop offset="0%" stop-color="#fff9db" stop-opacity="0.88" />
+                  <stop offset="55%" stop-color="#cde0be" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#0b2819" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Arched Glass Window Glow -->
+              <path d="M96 470 L96 190 C96 108 138 74 180 74 C222 74 264 108 264 190 L264 470 Z" fill="url(#windowSun)" />
+              <path d="M96 470 L96 190 C96 108 138 74 180 74 C222 74 264 108 264 190 L264 470" fill="none" stroke="#e4dcc7" stroke-width="4" opacity="0.55" />
+              <!-- Window Mullions -->
+              <line x1="180" y1="74" x2="180" y2="470" stroke="#e4dcc7" stroke-width="1.5" opacity="0.35" />
+              <line x1="96" y1="240" x2="264" y2="240" stroke="#e4dcc7" stroke-width="1.5" opacity="0.35" />
+              <line x1="96" y1="355" x2="264" y2="355" stroke="#e4dcc7" stroke-width="1.5" opacity="0.35" />
+
+              <!-- Wooden Garden Walkway -->
+              <path d="M84 640 L128 485 L232 485 L276 640 Z" fill="#5b4f3d" opacity="0.65" />
+              <line x1="115" y1="530" x2="245" y2="530" stroke="#2c2419" stroke-width="1.5" opacity="0.45" />
+              <line x1="102" y1="572" x2="258" y2="572" stroke="#2c2419" stroke-width="1.5" opacity="0.45" />
+              <line x1="90" y1="612" x2="270" y2="612" stroke="#2c2419" stroke-width="1.5" opacity="0.45" />
+
+              <!-- Sheer Ivory Flowing Curtains -->
+              <path d="M0 0 L126 0 Q72 210 56 420 Q46 530 92 640 L0 640 Z" fill="#f9f5eb" opacity="0.88" />
+              <path d="M360 0 L234 0 Q288 210 304 420 Q314 530 268 640 L360 640 Z" fill="#f9f5eb" opacity="0.88" />
+
+              <!-- Golden Fairy Light Arcs -->
+              <path d="M24 140 Q96 290 22 460" fill="none" stroke="#f5e1a4" stroke-width="1.2" stroke-dasharray="2 10" opacity="0.85" />
+              <path d="M336 140 Q264 290 338 460" fill="none" stroke="#f5e1a4" stroke-width="1.2" stroke-dasharray="2 10" opacity="0.85" />
+              <!-- Glowing Fairy Light Dots -->
+              <g fill="#fff5be">
+                <circle cx="52" cy="192" r="3" />
+                <circle cx="64" cy="264" r="2.5" />
+                <circle cx="56" cy="340" r="3" />
+                <circle cx="308" cy="192" r="3" />
+                <circle cx="296" cy="264" r="2.5" />
+                <circle cx="304" cy="340" r="3" />
+              </g>
+
+              <!-- Top White Rose Clusters -->
+              <g>
+                <circle cx="48" cy="40" r="24" fill="#1d4d2e" />
+                <circle cx="312" cy="40" r="24" fill="#1d4d2e" />
+                <circle cx="38" cy="46" r="11" fill="#fffdf7" />
+                <circle cx="68" cy="32" r="10" fill="#f6ebd6" />
+                <circle cx="322" cy="46" r="11" fill="#fffdf7" />
+                <circle cx="292" cy="32" r="10" fill="#f6ebd6" />
+              </g>
+            </svg>
+
+            <!-- Soft Contrast Scrim Behind Center Message -->
+            <div class="absolute inset-x-6 top-24 bottom-24 rounded-3xl bg-emeraldDeep/68 backdrop-blur-[3px] border border-goldAntique/35 pointer-events-none shadow-2xl"></div>
+
+            <!-- Main Invitation Closing Copy -->
+            <div class="relative z-10 flex flex-col items-center text-center my-auto px-5">
+              <span class="font-inter text-[10px] font-semibold uppercase tracking-[0.28em] text-goldLight/90">
+                There Is A Place For You Here
+              </span>
+
+              <h2 class="mt-2">
+                <span class="block font-vibes text-[42px] leading-[0.85] text-goldLight">Join the</span>
+                <span class="block font-cinzel font-bold text-[30px] leading-tight gold-text tracking-wide">Celebration</span>
+              </h2>
+
+              <!-- Ornate Ruby-Gold Flourish Divider -->
+              <div class="flex items-center justify-center gap-2 my-3.5 w-44">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-goldAntique"></span>
+                <span class="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-rose-400 to-rose-700 border border-goldLight shadow"></span>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-goldAntique"></span>
+              </div>
+
+              <p class="font-cormorant text-[16.5px] leading-relaxed text-ivoryCream/95 max-w-[252px]">
+                We can't wait to celebrate our big day surrounded by our favorite people. Drop us a quick note to confirm your presence!
+              </p>
+
+              <!-- Prominent Metallic Gold Shimmering CTA Button -->
+              <a id="openRsvpBtn" href="https://wa.me/917290926974?text=Hi%21%20I%27d%20love%20to%20be%20part%20of%20Shivani%20Weds%20Romil.%20Count%20me%20in%21%20%F0%9F%8E%89" target="_blank" rel="noopener noreferrer" class="gold-shimmer-btn animate-pulse-glow mt-6 px-8 py-3.5 rounded-xl font-cinzel font-bold text-[14px] tracking-[0.16em] uppercase cursor-pointer border-0 inline-block no-underline">COUNT ME IN!</a>
+
+              <p class="font-cormorant italic text-[14px] text-goldLight/90 mt-3.5">
+                Confirm your attendance with us on WhatsApp ✨
+              </p>
+
+              <!-- Quick Replay Button -->
+              <button id="replayInviteBtn" class="mt-5 text-[10px] font-inter uppercase tracking-[0.2em] text-ivoryCream/65 hover:text-goldLight transition cursor-pointer bg-transparent border-0">
+                ↺ Replay Invitation
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             FLOATING BOTTOM NAVIGATION BAR (6 Chapters)
+             ================================================================== -->
+        <nav class="absolute bottom-2.5 left-2.5 right-2.5 z-[70] rounded-2xl bg-[#071f15]/90 border border-goldAntique/40 backdrop-blur-xl px-1.5 py-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.65)]" aria-label="Chapter Navigation">
+          <div class="grid grid-cols-6 gap-0.5">
+            <button data-goto="0" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-goldLight transition cursor-pointer bg-transparent border-0">
+              <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10"/></svg>
+              <span class="font-inter text-[8.5px] tracking-wide">Cover</span>
+            </button>
+            <button data-goto="1" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-ivoryCream/65 transition cursor-pointer bg-transparent border-0">
+              <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"/></svg>
+              <span class="font-inter text-[8.5px] tracking-wide">Blessings</span>
+            </button>
+            <button data-goto="2" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-ivoryCream/65 transition cursor-pointer bg-transparent border-0">
+              <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span class="font-inter text-[8.5px] tracking-wide">Events</span>
+            </button>
+            <button data-goto="3" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-ivoryCream/65 transition cursor-pointer bg-transparent border-0">
+              <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+              <span class="font-inter text-[8.5px] tracking-wide">Gallery</span>
+            </button>
+            <button data-goto="4" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-ivoryCream/65 transition cursor-pointer bg-transparent border-0">
+              <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              <span class="font-inter text-[8.5px] tracking-wide">Story</span>
+            </button>
+            <button data-goto="5" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-ivoryCream/65 transition cursor-pointer bg-transparent border-0">
+              <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span class="font-inter text-[8.5px] tracking-wide">RSVP</span>
+            </button>
+          </div>
+        </nav>
+
+
+      </main>
+    </div>
+
+    <!-- Subtle Unobtrusive Desktop Helper Bar (Hidden on Mobile) -->
+    <div class="desktop-helper" aria-hidden="true">
+      <span>📱 9:16 Mobile Preview</span>
+      <span class="opacity-40">•</span>
+      <span>Click / Tap inside phone to interact</span>
+      <span class="opacity-40">•</span>
+      <span>Use ← → keys</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. WEB AUDIO API — SYNTHESIZED GOLDEN CHIME & GENTLE MELODIC FEEDBACK
+         (No external sound URLs; safe lazy AudioContext init on user gesture)
+         ---------------------------------------------------------------------- */
+      const SoundEngine = (() => {
+        let ctx = null;
+        let enabled = false;
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+        }
+
+        function playTone(freq, duration = 0.45, gainPeak = 0.055, delay = 0, type = 'sine') {
+          if (!enabled) return;
+          try {
+            ensureContext();
+            if (!ctx) return;
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (_) {
+            // Silently ignore audio restrictions
+          }
+        }
+
+        return {
+          isEnabled: () => enabled,
+          setEnabled(state) {
+            enabled = Boolean(state);
+            if (enabled) ensureContext();
+            updateSoundIcons();
+          },
+          toggle() {
+            this.setEnabled(!enabled);
+            if (enabled) this.playChime();
+          },
+          playTap() {
+            // Gentle crystalline sparkle tap (pentatonic Indian Raag Yaman-inspired shimmer)
+            playTone(659.25, 0.28, 0.035, 0, 'sine');
+            playTone(987.77, 0.35, 0.022, 0.04, 'triangle');
+          },
+          playChime() {
+            // Warm celebratory golden arpeggio
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((n, idx) => playTone(n, 0.75, 0.045, idx * 0.08, 'sine'));
+          },
+          playCelebration() {
+            // Joyful chord flourish for RSVP confirmation
+            const chord = [523.25, 659.25, 783.99, 987.77, 1318.51];
+            chord.forEach((n, idx) => playTone(n, 1.0, 0.048, idx * 0.065, 'triangle'));
+          }
+        };
+      })();
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+
+      function updateSoundIcons() {
+        if (SoundEngine.isEnabled()) {
+          soundIconOn.classList.remove('hidden');
+          soundIconOff.classList.add('hidden');
+        } else {
+          soundIconOn.classList.add('hidden');
+          soundIconOff.classList.remove('hidden');
+        }
+      }
+
+      soundToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundEngine.toggle();
+        showToast(SoundEngine.isEnabled() ? 'Golden chimes enabled ✨' : 'Sound muted');
+      });
+
+      /* ----------------------------------------------------------------------
+         2. TOAST NOTIFICATION SYSTEM (Zero alert() / confirm())
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('goldToast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2300);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. HTML5 CANVAS: FLOATING GOLDEN FIREFLIES + CLICK STARDUST + CONFETTI
+         ---------------------------------------------------------------------- */
+      const phoneScreen = document.getElementById('phoneScreen');
+      const canvas = document.getElementById('sparkleCanvas');
+      const ctx2d = canvas.getContext('2d');
+
+      let cw = 360;
+      let ch = 640;
+      const fireflies = [];
+      const burstParticles = [];
+
+      function resizeCanvas() {
+        const rect = phoneScreen.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = Math.max(1, rect.width);
+        ch = Math.max(1, rect.height);
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initFireflies() {
+        fireflies.length = 0;
+        for (let i = 0; i < 32; i++) {
+          fireflies.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            r: 0.9 + Math.random() * 2.1,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: -0.15 - Math.random() * 0.35,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.025
+          });
+        }
+      }
+
+      function spawnStardust(x, y, count = 16, isConfetti = false) {
+        const colors = isConfetti
+          ? ['#f5e1a4', '#d4af37', '#f0a830', '#fbf7ee', '#e8a9a9', '#7ad9a4']
+          : ['#fff7d1', '#f5e1a4', '#d4af37', '#f0a830'];
+
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = isConfetti ? (2.2 + Math.random() * 4.8) : (0.9 + Math.random() * 2.6);
+          burstParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (isConfetti ? 2.6 : 0.6),
+            size: isConfetti ? (3.5 + Math.random() * 4.5) : (1.5 + Math.random() * 2.4),
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: isConfetti ? (0.008 + Math.random() * 0.008) : (0.022 + Math.random() * 0.02),
+            gravity: isConfetti ? 0.1 : 0.035,
+            isConfetti,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.22
+          });
+        }
+      }
+
+      function animateCanvas() {
+        ctx2d.clearRect(0, 0, cw, ch);
+
+        // Continuous drifting golden fireflies
+        for (let i = 0; i < fireflies.length; i++) {
+          const f = fireflies[i];
+          f.x += f.vx;
+          f.y += f.vy;
+          f.phase += f.speed;
+
+          if (f.y < -10) {
+            f.y = ch + 10;
+            f.x = Math.random() * cw;
+          }
+          if (f.x < -10) f.x = cw + 10;
+          if (f.x > cw + 10) f.x = -10;
+
+          const glowAlpha = 0.22 + 0.58 * (0.5 + 0.5 * Math.sin(f.phase));
+          ctx2d.save();
+          ctx2d.beginPath();
+          ctx2d.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx2d.fillStyle = `rgba(245, 225, 164, ${glowAlpha.toFixed(3)})`;
+          ctx2d.shadowColor = '#f0a830';
+          ctx2d.shadowBlur = 8;
+          ctx2d.fill();
+          ctx2d.restore();
+        }
+
+        // Interactive click stardust & RSVP confetti
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= p.decay;
+          p.rot += p.vrot;
+
+          if (p.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx2d.save();
+          ctx2d.globalAlpha = Math.max(0, p.alpha);
+          ctx2d.translate(p.x, p.y);
+          ctx2d.rotate(p.rot);
+          ctx2d.fillStyle = p.color;
+
+          if (p.isConfetti) {
+            ctx2d.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          } else {
+            // 4-point star sparkle
+            ctx2d.beginPath();
+            const s = p.size;
+            ctx2d.moveTo(0, -s * 1.4);
+            ctx2d.lineTo(s * 0.4, -s * 0.4);
+            ctx2d.lineTo(s * 1.4, 0);
+            ctx2d.lineTo(s * 0.4, s * 0.4);
+            ctx2d.lineTo(0, s * 1.4);
+            ctx2d.lineTo(-s * 0.4, s * 0.4);
+            ctx2d.lineTo(-s * 1.4, 0);
+            ctx2d.lineTo(-s * 0.4, -s * 0.4);
+            ctx2d.closePath();
+            ctx2d.fill();
+          }
+          ctx2d.restore();
+        }
+
+        requestAnimationFrame(animateCanvas);
+      }
+
+      // Click / Tap anywhere inside the phone screen for stardust burst
+      phoneScreen.addEventListener('pointerdown', (e) => {
+        const rect = phoneScreen.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        spawnStardust(x, y, 14, false);
+      });
+
+      /* ----------------------------------------------------------------------
+         4. CHAPTER NAVIGATION CONTROLLER (6 Chapters + Progress + Swipe + Keys)
+         ---------------------------------------------------------------------- */
+      const totalChapters = 6;
+      let currentChapter = 0;
+      const chapterEls = Array.from({ length: totalChapters }, (_, i) => document.getElementById(`chapter-${i}`));
+      const progressSegs = document.querySelectorAll('.progress-seg');
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const chapterLabel = document.getElementById('chapterLabel');
+
+      function goToChapter(index, playAudio = true) {
+        const clamped = Math.max(0, Math.min(totalChapters - 1, index));
+        currentChapter = clamped;
+
+        chapterEls.forEach((el, idx) => {
+          el.classList.toggle('active', idx === currentChapter);
+          if (idx === currentChapter) el.scrollTop = 0;
+        });
+
+        // Update 6-segment top story bar
+        progressSegs.forEach((seg, idx) => {
+          const fill = seg.querySelector('span');
+          if (idx <= currentChapter) {
+            fill.style.transform = 'scaleX(1)';
+          } else {
+            fill.style.transform = 'scaleX(0)';
+          }
+        });
+
+        // Update bottom nav highlight
+        navBtns.forEach((btn, idx) => {
+          if (idx === currentChapter) {
+            btn.classList.add('text-goldLight', 'bg-goldAntique/20');
+            btn.classList.remove('text-ivoryCream/65', 'bg-transparent');
+          } else {
+            btn.classList.remove('text-goldLight', 'bg-goldAntique/20');
+            btn.classList.add('text-ivoryCream/65', 'bg-transparent');
+          }
+        });
+
+        chapterLabel.textContent = `${currentChapter + 1} / ${totalChapters}`;
+        if (playAudio) SoundEngine.playTap();
+      }
+
+      // Bind all [data-goto] controls
+      document.querySelectorAll('[data-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = parseInt(btn.getAttribute('data-goto'), 10);
+          goToChapter(target);
+        });
+      });
+
+      document.getElementById('topPrevBtn').addEventListener('click', () => {
+        goToChapter(currentChapter === 0 ? totalChapters - 1 : currentChapter - 1);
+      });
+      document.getElementById('topNextBtn').addEventListener('click', () => {
+        goToChapter(currentChapter === totalChapters - 1 ? 0 : currentChapter + 1);
+      });
+      document.getElementById('headerMonogram').addEventListener('click', () => goToChapter(0));
+
+      // Keyboard Left / Right Navigation
+      window.addEventListener('keydown', (e) => {
+        // Ignore when typing inside RSVP inputs
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.key === 'ArrowRight') {
+          goToChapter(Math.min(totalChapters - 1, currentChapter + 1));
+        } else if (e.key === 'ArrowLeft') {
+          goToChapter(Math.max(0, currentChapter - 1));
+        }
+      });
+
+      // Touch Swipe Left/Right inside phone screen
+      let touchStartX = 0;
+      let touchStartY = 0;
+      phoneScreen.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      phoneScreen.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && currentChapter < totalChapters - 1) {
+            goToChapter(currentChapter + 1);
+          } else if (dx > 0 && currentChapter > 0) {
+            goToChapter(currentChapter - 1);
+          }
+        }
+      }, { passive: true });
+
+      /* ----------------------------------------------------------------------
+         5. CHAPTER 1: GRAND CURTAIN REVEAL & LIVE COUNTDOWN TIMER
+         ---------------------------------------------------------------------- */
+      const curtainWrapper = document.getElementById('curtainWrapper');
+      const openCurtainBtn = document.getElementById('openCurtainBtn');
+      const beginJourneyBtn = document.getElementById('beginJourneyBtn');
+
+      openCurtainBtn.addEventListener('click', () => {
+        // Enable gentle chime sound on first intentional invitation open
+        if (!SoundEngine.isEnabled()) {
+          SoundEngine.setEnabled(true);
+        }
+        SoundEngine.playChime();
+        curtainWrapper.classList.add('curtains-opened');
+        spawnStardust(cw / 2, ch / 2, 42, false);
+        setTimeout(() => {
+          curtainWrapper.style.pointerEvents = 'none';
+        }, 1200);
+      });
+
+      beginJourneyBtn.addEventListener('click', () => {
+        goToChapter(1);
+      });
+
+      // Live Countdown to Monday, December 14, 2026 20:00:00 IST (+05:30)
+      const weddingDateMs = new Date('2026-12-14T20:00:00+05:30').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+
+      function updateCountdown() {
+        const diff = weddingDateMs - Date.now();
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMins.textContent = '00';
+          cdSecs.textContent = '00';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ----------------------------------------------------------------------
+         6. CHAPTER 2: UNFURL BLESSINGS INTERACTION
+         ---------------------------------------------------------------------- */
+      const unfurlBlessingsBtn = document.getElementById('unfurlBlessingsBtn');
+      const blessingSealOverlay = document.getElementById('blessingSealOverlay');
+      const blessingContent = document.getElementById('blessingContent');
+      const blessingsCard = document.getElementById('blessingsCard');
+
+      unfurlBlessingsBtn.addEventListener('click', () => {
+        SoundEngine.playChime();
+        spawnStardust(cw / 2, ch * 0.45, 28, false);
+        blessingSealOverlay.classList.add('hidden');
+        blessingContent.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          blessingsCard.classList.add('blessings-unfurled');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. CHAPTER 3: INTERACTIVE WEDDING EVENTS & .ICS CALENDAR GENERATOR
+         ---------------------------------------------------------------------- */
+      const eventsData = [
+        {
+          tag: 'Day One • Afternoon',
+          title: 'Haldi Ceremony',
+          subtitle: 'Join us in the Wedding madness with a pinch of Haldi, Dance & Masti',
+          date: '13th December 2026 | Sunday',
+          time: 'At 01:00 PM',
+          venue: 'Ambria Exotica – Pool Side',
+          icsTitle: 'Haldi Ceremony — Shivani Weds Romil',
+          icsStartUTC: '20261213T073000Z', // 13:00 IST
+          icsEndUTC: '20261213T103000Z',   // 16:00 IST
+          icsLoc: 'Ambria Exotica – Pool Side, Sector 27, Dwarka, New Delhi'
+        },
+        {
+          tag: 'Day One • Evening',
+          title: 'Cocktail with Sangeet Night',
+          subtitle: 'Celebrate the evening of music, dance & joy with us',
+          date: '13th December 2026 | Sunday',
+          time: 'At 8:00 PM',
+          venue: 'Ambria Exotica – The Valencia',
+          icsTitle: 'Cocktail & Sangeet Night — Shivani Weds Romil',
+          icsStartUTC: '20261213T143000Z', // 20:00 IST
+          icsEndUTC: '20261213T183000Z',   // 00:00 IST
+          icsLoc: 'Ambria Exotica – The Valencia, Sector 27, Dwarka, New Delhi'
+        },
+        {
+          tag: 'The Grand Day • Save The Date',
+          title: 'Wedding Ceremony',
+          subtitle: 'Two hearts, one forever celebration',
+          date: '14th DEC 2026 | Monday',
+          time: 'At 8:00 PM',
+          venue: 'Ambria Exotica, Sector 27, Dwarka, New Delhi',
+          icsTitle: 'Wedding Ceremony — Shivani Weds Romil',
+          icsStartUTC: '20261214T143000Z', // 20:00 IST
+          icsEndUTC: '20261214T193000Z',   // 01:00 IST
+          icsLoc: 'Ambria Exotica, Sector 27, Dwarka, New Delhi'
+        }
+      ];
+
+      let currentEventIdx = 0;
+      const eventCardShell = document.getElementById('eventCardShell');
+      const eventPills = document.querySelectorAll('.event-pill');
+      const evDots = document.querySelectorAll('.ev-dot');
+      const evTag = document.getElementById('evTag');
+      const evTitle = document.getElementById('evTitle');
+      const evSubtitle = document.getElementById('evSubtitle');
+      const evDate = document.getElementById('evDate');
+      const evTime = document.getElementById('evTime');
+      const evVenue = document.getElementById('evVenue');
+      const evCalendarBtn = document.getElementById('evCalendarBtn');
+
+      function renderEvent(idx, animate = true) {
+        currentEventIdx = (idx + eventsData.length) % eventsData.length;
+        const ev = eventsData[currentEventIdx];
+
+        const applyContent = () => {
+          evTag.textContent = ev.tag;
+          evTitle.textContent = ev.title;
+          evSubtitle.textContent = ev.subtitle;
+          evDate.textContent = ev.date;
+          evTime.textContent = ev.time;
+          evVenue.textContent = ev.venue;
+        };
+
+        if (animate) {
+          eventCardShell.style.opacity = '0';
+          eventCardShell.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            applyContent();
+            eventCardShell.style.opacity = '1';
+            eventCardShell.style.transform = 'scale(1)';
+          }, 170);
+        } else {
+          applyContent();
+        }
+
+        eventPills.forEach((pill, i) => {
+          if (i === currentEventIdx) {
+            pill.classList.add('bg-gradient-to-r', 'from-goldAntique', 'to-goldLight', 'text-emeraldDeep', 'shadow');
+            pill.classList.remove('bg-transparent', 'text-goldLight/80');
+          } else {
+            pill.classList.remove('bg-gradient-to-r', 'from-goldAntique', 'to-goldLight', 'text-emeraldDeep', 'shadow');
+            pill.classList.add('bg-transparent', 'text-goldLight/80');
+          }
+        });
+
+        evDots.forEach((dot, i) => {
+          if (i === currentEventIdx) {
+            dot.classList.add('w-6', 'bg-goldLight');
+            dot.classList.remove('w-2', 'bg-goldLight/35');
+          } else {
+            dot.classList.remove('w-6', 'bg-goldLight');
+            dot.classList.add('w-2', 'bg-goldLight/35');
+          }
+        });
+      }
+
+      eventPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          SoundEngine.playTap();
+          renderEvent(parseInt(pill.getAttribute('data-event'), 10), true);
+        });
+      });
+
+      document.getElementById('prevEventBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        renderEvent(currentEventIdx - 1, true);
+      });
+      document.getElementById('nextEventBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        renderEvent(currentEventIdx + 1, true);
+      });
+
+      // Download Valid .ICS Calendar File
+      evCalendarBtn.addEventListener('click', () => {
+        const ev = eventsData[currentEventIdx];
+        const icsBody = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//ShivaniWedsRomil//Wedding Invitation//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          `UID:shivani-romil-${currentEventIdx}@wedding2026`,
+          `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+          `DTSTART:${ev.icsStartUTC}`,
+          `DTEND:${ev.icsEndUTC}`,
+          `SUMMARY:${ev.icsTitle}`,
+          `DESCRIPTION:${ev.subtitle} — #ShivaniWedsRomil`,
+          `LOCATION:${ev.icsLoc}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        try {
+          const blob = new Blob([icsBody], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${ev.title.toLowerCase().replace(/\s+/g, '-')}-shivani-romil.ics`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          SoundEngine.playChime();
+          showToast(`Saved "${ev.title}" to Calendar ✨`);
+        } catch (_) {
+          showToast('Calendar file ready for download');
+        }
+      });
+
+      renderEvent(0, false);
+
+      /* ----------------------------------------------------------------------
+         8. CHAPTER 4: COUPLE MOMENTS GALLERY + BESPOKE SVG PORTRAITS + UPLOAD
+         ---------------------------------------------------------------------- */
+      const defaultMemories = [
+  {
+    caption: 'A Walk Toward Forever',
+    subcaption: 'Hand in hand under golden light',
+    svg: `<img src="image1.png" alt="Shivani and Romil" class="w-full h-full object-cover object-top block" />`
+  },
+  {
+    caption: 'Sealed With Smiles — SR',
+    subcaption: 'Beneath warm fairy lights & the golden monogram',
+    svg: `<img src="image2.png" alt="Shivani and Romil" class="w-full h-full object-cover object-top block" />`
+  },
+  {
+    caption: 'The Ring Exchange',
+    subcaption: 'A promise sealed with sparkle & forever',
+    svg: `<img src="image.png" alt="Shivani and Romil" class="w-full h-full object-cover object-top block" />`
+  }
+];
+
+      let memories = [...defaultMemories];
+      let currentPhotoIdx = 0;
+
+      const galleryVisual = document.getElementById('galleryVisual');
+      const galleryCaption = document.getElementById('galleryCaption');
+      const gallerySubcaption = document.getElementById('gallerySubcaption');
+      const galleryCounter = document.getElementById('galleryCounter');
+      const galleryDots = document.getElementById('galleryDots');
+      const gallerySparkleArc = document.getElementById('gallerySparkleArc');
+      const galleryFrameBtn = document.getElementById('galleryFrameBtn');
+
+      function triggerSparkleArc() {
+        gallerySparkleArc.classList.remove('sparkle-arc-active');
+        void gallerySparkleArc.offsetWidth; // Reflow to restart animation
+        gallerySparkleArc.classList.add('sparkle-arc-active');
+      }
+
+      function renderGallery(idx, animate = true) {
+        currentPhotoIdx = (idx + memories.length) % memories.length;
+        const item = memories[currentPhotoIdx];
+
+        const updateView = () => {
+          if (item.imgUrl) {
+            galleryVisual.innerHTML = `<img src="${item.imgUrl}" alt="${item.caption}" class="w-full h-full object-cover block" />`;
+          } else {
+            galleryVisual.innerHTML = item.svg;
+          }
+          galleryCaption.textContent = item.caption;
+          gallerySubcaption.textContent = item.subcaption;
+          galleryCounter.textContent = `${currentPhotoIdx + 1} / ${memories.length}`;
+
+          galleryDots.innerHTML = memories
+            .map((_, i) => `<button data-pidx="${i}" class="h-1.5 rounded-full border-0 p-0 cursor-pointer transition-all ${i === currentPhotoIdx ? 'w-5 bg-goldLight' : 'w-1.5 bg-goldLight/35'}" aria-label="Photo ${i + 1}"></button>`)
+            .join('');
+
+          galleryDots.querySelectorAll('button').forEach((b) => {
+            b.addEventListener('click', () => {
+              SoundEngine.playTap();
+              renderGallery(parseInt(b.getAttribute('data-pidx'), 10), true);
+            });
+          });
+        };
+
+        if (animate) {
+          triggerSparkleArc();
+          galleryVisual.style.opacity = '0.15';
+          setTimeout(() => {
+            updateView();
+            galleryVisual.style.opacity = '1';
+          }, 180);
+        } else {
+          updateView();
+        }
+      }
+
+      galleryFrameBtn.addEventListener('click', () => {
+        SoundEngine.playTap();
+        renderGallery(currentPhotoIdx + 1, true);
+      });
+      galleryFrameBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          SoundEngine.playTap();
+          renderGallery(currentPhotoIdx + 1, true);
+        }
+      });
+      document.getElementById('prevPhotoBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        renderGallery(currentPhotoIdx - 1, true);
+      });
+      document.getElementById('nextPhotoBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        renderGallery(currentPhotoIdx + 1, true);
+      });
+
+      // Local Photo Uploader (Preview user's own couple photos inside the Baroque Frame)
+      const photoUploadInput = document.getElementById('photoUploadInput');
+      const triggerUploadBtn = document.getElementById('triggerUploadBtn');
+      const resetPhotosBtn = document.getElementById('resetPhotosBtn');
+
+      triggerUploadBtn.addEventListener('click', () => photoUploadInput.click());
+
+      photoUploadInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+
+        const uploaded = files.slice(0, 8).map((file, idx) => ({
+          caption: `Shivani & Romil — Moment ${idx + 1}`,
+          subcaption: 'Custom uploaded memory',
+          imgUrl: URL.createObjectURL(file)
+        }));
+
+        memories = uploaded;
+        resetPhotosBtn.classList.remove('hidden');
+        SoundEngine.playChime();
+        renderGallery(0, true);
+        showToast(`Loaded ${uploaded.length} photo${uploaded.length > 1 ? 's' : ''} into frame ✨`);
+      });
+
+      resetPhotosBtn.addEventListener('click', () => {
+        memories = [...defaultMemories];
+        photoUploadInput.value = '';
+        resetPhotosBtn.classList.add('hidden');
+        SoundEngine.playTap();
+        renderGallery(0, true);
+        showToast('Restored illustrated frames');
+      });
+
+      renderGallery(0, false);
+
+      /* ----------------------------------------------------------------------
+         9. CHAPTER 5: MEET THE COUPLE — STANZA REVEAL, COPY HASHTAG & BLESSINGS
+         ---------------------------------------------------------------------- */
+      const storyCards = document.querySelectorAll('.story-card');
+      storyCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          if (card.classList.contains('revealed')) return;
+          card.classList.add('revealed', 'border-goldAntique/65', 'bg-emeraldDeep/75');
+          const locked = card.querySelector('.story-locked');
+          const text = card.querySelector('.story-text');
+          if (locked) locked.classList.add('hidden');
+          if (text) text.classList.remove('hidden');
+          SoundEngine.playChime();
+        });
+      });
+
+      // Copy #ShivaniWedsRomil using iFrame-safe document.execCommand('copy')
+      document.getElementById('copyHashtagBtn').addEventListener('click', () => {
+        const textToCopy = '#ShivaniWedsRomil';
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = textToCopy;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          SoundEngine.playTap();
+          showToast('Copied #ShivaniWedsRomil! ✨');
+        } catch (_) {
+          showToast('#ShivaniWedsRomil');
+        }
+      });
+
+      // Interactive "Send Blessings & Love 💛" Floating Golden Hearts Counter
+      const sendBlessingsBtn = document.getElementById('sendBlessingsBtn');
+      const blessingCountBadge = document.getElementById('blessingCountBadge');
+      const storyContainer = document.getElementById('storyContainer');
+      let blessingCount = 108;
+
+      try {
+        const savedCount = parseInt(localStorage.getItem('sr_blessing_count'), 10);
+        if (!Number.isNaN(savedCount) && savedCount >= 108) blessingCount = savedCount;
+      } catch (_) {}
+      blessingCountBadge.textContent = blessingCount;
+
+      sendBlessingsBtn.addEventListener('click', () => {
+        blessingCount += 1;
+        blessingCountBadge.textContent = blessingCount;
+        try { localStorage.setItem('sr_blessing_count', String(blessingCount)); } catch (_) {}
+        SoundEngine.playChime();
+
+        // Spawn floating golden hearts
+        const hearts = ['💛', '✨', '🤍', '💛'];
+        for (let i = 0; i < 6; i++) {
+          const el = document.createElement('span');
+          el.className = 'floating-heart';
+          el.textContent = hearts[i % hearts.length];
+          el.style.left = `${22 + Math.random() * 56}%`;
+          el.style.bottom = `${18 + Math.random() * 14}%`;
+          el.style.fontSize = `${16 + Math.random() * 12}px`;
+          el.style.animationDelay = `${i * 0.08}s`;
+          storyContainer.appendChild(el);
+          setTimeout(() => el.remove(), 2300);
+        }
+        showToast('Blessings sent to Shivani & Romil 💛');
+      });
+
+      /* ----------------------------------------------------------------------
+         10. CHAPTER 6: COUNT ME IN! WHATSAPP LINK
+         ---------------------------------------------------------------------- */
+      const openRsvpBtn = document.getElementById('openRsvpBtn');
+      const replayInviteBtn = document.getElementById('replayInviteBtn');
+
+      // COUNT ME IN! opens WhatsApp chat (+91 72909 26974) via the link's href
+      openRsvpBtn.addEventListener('click', () => {
+        SoundEngine.playTap();
+        spawnStardust(cw * 0.5, ch * 0.5, 36, true);
+      });
+
+      replayInviteBtn.addEventListener('click', () => {
+        curtainWrapper.style.pointerEvents = 'auto';
+        curtainWrapper.classList.remove('curtains-opened');
+        goToChapter(0);
+        showToast('Replaying invitation ✨');
+      });
+
+      /* ----------------------------------------------------------------------
+         11. BOOTSTRAP ON LOAD
+         ---------------------------------------------------------------------- */
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initFireflies();
+      });
+
+      window.onload = function () {
+        resizeCanvas();
+        initFireflies();
+        animateCanvas();
+        goToChapter(0, false);
+      };
+    })();
+  </script>
+</body>
+</html>
